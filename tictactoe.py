@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Description   : 
-Auteurs       : Prénom Nom
-                Prénom Nom
-Date          : AAAA-MM-JJ
+Description   : Jeu pour deux joueurs
+Auteurs       : [à compléter]
+                [à compléter]
+Date          : 2026-12-17
 Version       : 0.1.0
 """
 
