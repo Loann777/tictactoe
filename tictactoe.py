@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Description   : Jeu pour deux joueurs
+Description   : Morpion en console pour deux joueurs
 Auteurs       : [à compléter]
                 [à compléter]
 Date          : 2026-12-17
