@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Description   : Morpion en console pour deux joueurs
-Auteurs       : [à compléter]
-                [à compléter]
+Auteurs       : Noah-max-nt
+                Loann777
 Date          : 2026-12-17
 Version       : 0.1.0
 """
@@ -34,18 +34,19 @@ def demande_position(joueur):
         return position
 
 
-def verifie_victoire(symbole):
-    g = grille
-    return (
-        g[0] == g[1] == g[2] == symbole
-        or g[3] == g[4] == g[5] == symbole
-        or g[6] == g[7] == g[8] == symbole
-        or g[0] == g[3] == g[6] == symbole
-        or g[1] == g[4] == g[7] == symbole
-        or g[2] == g[5] == g[8] == symbole
-        or g[0] == g[4] == g[8] == symbole
-        or g[2] == g[4] == g[6] == symbole
+def verifie_victoire(symbole, position=None):
+    # Les numéros correspondent aux cases affichées, de 1 à 9.
+    alignements = (
+        (1, 2, 3), (4, 5, 6), (7, 8, 9),
+        (1, 4, 7), (2, 5, 8), (3, 6, 9),
+        (1, 5, 9), (3, 5, 7),
     )
+    for trio in alignements:
+        if position is not None and position not in trio:
+            continue
+        if all(grille[case - 1] == symbole for case in trio):
+            return True
+    return False
 
 
 def main():
@@ -62,7 +63,7 @@ def main():
         symbole = "X" if joueur == 1 else "O"
         grille[position - 1] = symbole
         coups += 1
-        if verifie_victoire(symbole):
+        if verifie_victoire(symbole, position):
             affiche_grille()
             print(f"Le joueur {joueur} a gagné !")
             return
