@@ -34,6 +34,20 @@ def demande_position(joueur):
         return position
 
 
+def verifie_victoire(symbole):
+    g = grille
+    return (
+        g[0] == g[1] == g[2] == symbole
+        or g[3] == g[4] == g[5] == symbole
+        or g[6] == g[7] == g[8] == symbole
+        or g[0] == g[3] == g[6] == symbole
+        or g[1] == g[4] == g[7] == symbole
+        or g[2] == g[5] == g[8] == symbole
+        or g[0] == g[4] == g[8] == symbole
+        or g[2] == g[4] == g[6] == symbole
+    )
+
+
 def main():
     grille[:] = [" "] * 9
     print("Git-Tac-Toe | Joueur 1 (X) et joueur 2 (O)")
