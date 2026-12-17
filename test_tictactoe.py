@@ -26,6 +26,9 @@ class TestPartie(unittest.TestCase):
         self.jouer("213549", "Le joueur 2 a gagné !")
         self.jouer("31527", "Le joueur 1 a gagné !")
 
+    def test_nul_apres_case_occupee(self):
+        self.jouer("1123546879", "Match nul")
+
     def test_nul(self):
         self.jouer("123546879", "Match nul")
 

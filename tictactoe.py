@@ -48,15 +48,12 @@ def verifie_victoire(symbole):
     )
 
 
-def grille_pleine():
-    return " " not in grille
-
-
 def main():
     grille[:] = [" "] * 9
     print("Git-Tac-Toe | Joueur 1 (X) et joueur 2 (O)")
     print("Alignez trois symboles en ligne, en colonne ou en diagonale.")
     print("Choisissez une case libre à tour de rôle.")
+    coups = 0
     joueur = 1
     while True:
         affiche_grille()
@@ -64,11 +61,12 @@ def main():
         print(f"Vous avez sélectionné {position}")
         symbole = "X" if joueur == 1 else "O"
         grille[position - 1] = symbole
+        coups += 1
         if verifie_victoire(symbole):
             affiche_grille()
             print(f"Le joueur {joueur} a gagné !")
             return
-        if grille_pleine():
+        if coups == 9:
             affiche_grille()
             print("Match nul")
             return
