@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Description   : Morpion en console pour deux joueurs
-Auteurs       : Noah-max-nt
-                Loann777
+Auteurs       : Noah Willenegger
+                Loann Schiffer
 Date          : 2026-12-17
 Version       : 0.1.0
 """
