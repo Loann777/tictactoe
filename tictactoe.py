@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Description   : 
+Description   : Morpion en console
 Auteurs       : Prénom Nom
                 Prénom Nom
-Date          : AAAA-MM-JJ
+Date          : 2026-12-17
 Version       : 0.1.0
 """
 
