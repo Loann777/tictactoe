@@ -24,8 +24,6 @@ def affiche_grille():
 def demande_position(joueur):
     while True:
         saisie = input(f"Joueur {joueur} entrez un numéro de case de 1 à 9: ").strip()
-        if saisie.upper() == "Q":
-            return None
         if len(saisie) != 1 or saisie not in "123456789":
             print("Entrez un chiffre de 1 à 9.")
             continue
@@ -40,13 +38,11 @@ def main():
     grille[:] = [" "] * 9
     print("Git-Tac-Toe | Joueur 1 (X) et joueur 2 (O)")
     print("Alignez trois symboles en ligne, en colonne ou en diagonale.")
-    print("Choisissez une case libre à tour de rôle. Tapez Q pour quitter.")
+    print("Choisissez une case libre à tour de rôle.")
     joueur = 1
     while True:
         affiche_grille()
         position = demande_position(joueur)
-        if position is None:
-            return
         print(f"Vous avez sélectionné {position}")
         symbole = "X" if joueur == 1 else "O"
         grille[position - 1] = symbole
