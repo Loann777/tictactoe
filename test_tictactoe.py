@@ -16,6 +16,19 @@ class TestPartie(unittest.TestCase):
         self.assertEqual(sortie.getvalue().splitlines()[-1], resultat)
         return sortie.getvalue()
 
+    def test_huit_alignements(self):
+        for combinaison in ("123", "456", "789", "147", "258", "369", "159", "357"):
+            for symbole in ("X", "O"):
+                with self.subTest(combinaison=combinaison, symbole=symbole):
+                    grille = [" "] * 9
+                    with patch.object(jeu, "grille", grille):
+                        for case in combinaison:
+                            grille[int(case) - 1] = symbole
+                        for case in combinaison:
+                            self.assertTrue(jeu.verifie_victoire(symbole, int(case)))
+                        grille[int(combinaison[0]) - 1] = " "
+                        self.assertFalse(jeu.verifie_victoire(symbole))
+
     def test_ligne(self):
         self.jouer("14253", "Le joueur 1 a gagné !")
 
