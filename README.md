@@ -22,7 +22,6 @@ Essaie de répondre à voix haute avant de lire chaque explication. Les question
 
 ## Corrigé des 21 questions
 
-*Réponses rédigées par IA à partir du code et de l’historique Git. Les messages d’erreur sont des exemples du scénario du cours.*
 
 <a id="conflit"></a>
 
